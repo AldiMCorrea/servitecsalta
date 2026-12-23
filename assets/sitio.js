@@ -73,6 +73,18 @@
   const today = new Date().getDay();
   $$('#hours [data-d]').forEach((li) => li.classList.toggle('today', +li.dataset.d === today));
 
+  /* open / closed right now, in Salta time (same hours as the list in the page) */
+  const H = { Mon: [9, 20], Tue: [9, 20], Wed: [9, 20.5], Thu: [9, 20], Fri: [9, 20], Sat: [9, 15] };
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Salta', weekday: 'short', day: 'numeric', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const t = +p.hour + p.minute / 60, h = H[p.weekday], open = !!h && t >= h[0] && t < h[1];
+    /* holidays: never claim to be open; add dates here as month/day */
+    const HOLI = ['1/1', '5/1', '12/25'], md = `${p.month}/${p.day}`, eve = ['12/31', '4/30', '12/24'].includes(md);
+    const till = h && (h[1] % 1 ? Math.floor(h[1]) + ':30' : h[1] + ':00');
+    const next = h && t < h[0] ? 'hoy a las 9:00' : p.weekday === 'Sat' ? 'el lunes a las 9:00' : 'mañana a las 9:00';
+    $$('[data-open]').forEach((e) => { if (HOLI.includes(md)) { e.textContent = 'Feriado, consultá el horario'; e.classList.add('no'); return; } e.textContent = !open && eve && next.startsWith('mañana') ? 'Cerrado por hoy' : open ? `Abierto hasta las ${till}` : `Cerrado, abre ${next}`; e.classList.add(open ? 'yes' : 'no'); });
+  } catch (e) {}
+
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 }) : null;
   $$('.reveal').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
 
