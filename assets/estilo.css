@@ -48,7 +48,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;align-items:center;gap:22px}
 nav a{font-size:17px;font-weight:700;letter-spacing:.06em;color:var(--muted);transition:color .2s}
 nav a:hover{color:var(--text)}
-@media(max-width:900px){nav a.link{display:none}}
+nav a{white-space:nowrap}@media(max-width:1180px){nav a.link{display:none}}
 .round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
 .round:hover{border-color:var(--accent)}
 .toggle .moon{display:none}
@@ -358,9 +358,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* Auralix credit */
 footer .wrap{align-items:center}
-.dev{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--text)}
-.dev span{color:var(--muted)}
-.dev svg{flex:none;transition:transform .25s}.dev:hover svg{transform:translateX(3px)}
+.dev{display:grid;gap:4px;padding:6px 0;color:var(--text)}
+.dev .by{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.dev svg{flex:none;color:var(--text)}
+.dev .ad{font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:#35d6e8;text-decoration-thickness:2px;text-underline-offset:4px}
+.dev:hover .ad{text-decoration-thickness:3px}
 .dev .x{stroke:#0c9fb3}
 :root[data-theme="dark"] .dev .x{stroke:#35d6e8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dev .x{stroke:#35d6e8}}
