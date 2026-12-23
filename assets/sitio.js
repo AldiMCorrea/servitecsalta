@@ -77,7 +77,7 @@
   const H = { Mon: [9, 20], Tue: [9, 20], Wed: [9, 20.5], Thu: [9, 20], Fri: [9, 20], Sat: [9, 15] };
   try {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Salta', weekday: 'short', day: 'numeric', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
-    const t = +p.hour + p.minute / 60, h = H[p.weekday], open = !!h && t >= h[0] && t < h[1];
+    const t = +p.hour + p.minute / 60, h = ['12/24', '12/31'].includes(`${p.month}/${p.day}`) && H[p.weekday] ? [9, 15] : H[p.weekday], open = !!h && t >= h[0] && t < h[1];
     /* holidays: never claim to be open; add dates here as month/day */
     const HOLI = ['1/1', '5/1', '12/25'], md = `${p.month}/${p.day}`, eve = ['12/31', '4/30', '12/24'].includes(md);
     const till = h && (h[1] % 1 ? Math.floor(h[1]) + ':30' : h[1] + ':00');
