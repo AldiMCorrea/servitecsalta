@@ -22,7 +22,7 @@
 <script>
   try { var t = localStorage.getItem('servitec-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<link rel="stylesheet" href="/assets/estilo.css?v=6">
+<link rel="stylesheet" href="/assets/estilo.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -375,6 +375,6 @@
 /* Only one job video plays at a time */
 document.querySelectorAll('.vid video').forEach((v, _, all) => v.addEventListener('play', () => all.forEach(o => { if (o !== v) o.pause(); })));
 </script>
-<script src="/assets/sitio.js?v=6"></script>
+<script src="/assets/sitio.js?v=7"></script>
 </body>
 </html>

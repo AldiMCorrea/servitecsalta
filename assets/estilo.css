@@ -428,3 +428,4 @@ section[id],.area,.guide{scroll-margin-top:72px}
   .hero::after{display:none}
   .hero .wrap{padding-top:10px;padding-bottom:52px}
 }
+.seg label{padding:4px 12px;line-height:1.2;height:auto;min-height:50px}
