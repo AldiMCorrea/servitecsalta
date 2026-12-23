@@ -68,6 +68,25 @@
   const ask = () => { if (!tick) tick = requestAnimationFrame(paint); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); paint();
 
+  /* ---- Hero photos: one every 2 s. Waits for each photo to load; pauses off screen ---- */
+  const slides = $('#slides');
+  if (slides) {
+    const pics = $$('img', slides), stop = $('#slidesStop'), cap = $('#capReal');
+    let n = 0, paused = still, seen = true;
+    const set = () => { stop.setAttribute('aria-pressed', paused); stop.setAttribute('aria-label', paused ? 'Reanudar las fotos' : 'Pausar las fotos'); };
+    const load = () => pics.forEach((p) => { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src; } });
+    if (document.readyState === 'complete') load(); else addEventListener('load', load);
+    setInterval(() => {
+      if (paused || !seen || document.hidden) return;
+      const next = (n + 1) % pics.length, p = pics[next];
+      if (!p.complete || !p.naturalWidth) return;
+      pics[n].classList.remove('on'); p.classList.add('on'); n = next;
+      cap.hidden = !('real' in p.dataset);
+    }, 2000);
+    stop.addEventListener('click', () => { paused = !paused; set(); }); set();
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(slides);
+  }
+
   $$('video[data-auto]').forEach((v) => { if (!still) v.play().catch(() => {}); });
 
   const today = new Date().getDay();

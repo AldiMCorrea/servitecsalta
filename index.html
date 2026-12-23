@@ -22,7 +22,7 @@
 <script>
   try { var t = localStorage.getItem('servitec-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<link rel="stylesheet" href="/assets/estilo.css?v=4">
+<link rel="stylesheet" href="/assets/estilo.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,7 +94,7 @@
 </header>
 
 <section class="hero">
-  <img src="/img/real-carga-gas.webp" alt="Carga de gas en el aire acondicionado de un auto, en Servitec Salta" width="840" height="1100" fetchpriority="high">
+  <div class="slides" id="slides"><img class="on" src="/img/mec-engine.webp" alt="Técnico trabajando en el motor de un auto" fetchpriority="high"><img data-src="/img/real-carga-gas.webp" alt="" data-real><img data-src="/img/real-chevrolet.webp" alt="" data-real><img data-src="/img/real-escaner-2.webp" alt="" data-real><img data-src="/img/real-manometros.webp" alt="" data-real><img data-src="/img/real-fiat.webp" alt="" data-real></div>
   <div class="wrap">
     <span class="label">Salta capital · Ituzaingó 1245</span>
     <h1>Servicio técnico <span>que te resuelve.</span></h1>
@@ -109,7 +109,7 @@
     </div>
     <div class="stars"><b>5.0</b><div><span>★★★★★</span><small>11 reseñas en Google</small></div><span class="now" data-open></span></div>
   </div>
-  <span class="cap">Foto real del taller</span>
+  <div class="cap"><span id="capReal" hidden>Foto real del taller</span><button type="button" id="slidesStop" aria-pressed="false" aria-label="Pausar las fotos"></button></div>
 </section>
 
 <div class="lines">
@@ -363,6 +363,6 @@
 /* Only one job video plays at a time */
 document.querySelectorAll('.vid video').forEach((v, _, all) => v.addEventListener('play', () => all.forEach(o => { if (o !== v) o.pause(); })));
 </script>
-<script src="/assets/sitio.js?v=4"></script>
+<script src="/assets/sitio.js?v=5"></script>
 </body>
 </html>
