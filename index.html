@@ -73,7 +73,7 @@
   nav{display:flex;align-items:center;gap:22px}
   nav a{font-size:17px;font-weight:700;letter-spacing:.06em;color:var(--muted);transition:color .2s}
   nav a:hover{color:var(--text)}
-  @media(max-width:900px){nav a.link{display:none}}
+  nav a{white-space:nowrap}@media(max-width:1080px){nav a.link{display:none}}
   .round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
   .round:hover{border-color:var(--accent)}
   .toggle .moon{display:none}
@@ -291,6 +291,17 @@
   @keyframes introBar{from{width:0}to{width:100%}}
   @keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
   @media(prefers-reduced-motion:reduce){.intro{animation-delay:.6s;animation-duration:.3s}.intro *{animation:none!important}}
+/* Auralix credit */
+footer .wrap{align-items:center}
+.dev{display:grid;gap:4px;padding:6px 0;color:var(--text)}
+.dev .by{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.dev svg{flex:none;color:var(--text)}
+.dev .ad{font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:#35d6e8;text-decoration-thickness:2px;text-underline-offset:4px}
+.dev:hover .ad{text-decoration-thickness:3px}
+.dev .x{stroke:#0c9fb3}
+:root[data-theme="dark"] .dev .x{stroke:#35d6e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dev .x{stroke:#35d6e8}}
+@media(max-width:1340px){footer .wrap{padding-right:96px}}
 </style>
 <script type="application/ld+json">
 {
@@ -541,7 +552,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Servitec Salta · Servicio técnico de equipamiento comercial</span>
-    <span>Diseño y desarrollo: <a href="https://www.aldicorrea.com" target="_blank" rel="noopener" style="color:inherit">Aldana Correa</a></span>
+    <a class="dev" href="https://auralixstudio.com/" target="_blank" rel="noopener" ><span class="by">Desarrollado por<svg viewBox="-2 -4 680 110" width="124" height="20" fill="none" stroke-width="12" stroke-miterlimit="10" role="img" aria-label="Auralix"><path stroke="currentColor" d="M6 98L44 14L82 98M118 0V58Q118 94 153 94Q188 94 188 58V0M224 100V6H264Q292 6 292 33Q292 60 264 60H224M260 60L294 100M328 98L366 14L404 98M440 0V94H496M528 0V100M570 4L609.58 50L570 96"/><path class="x" d="M670 4L630.42 50L670 96"/></svg></span><span class="ad">¿También necesitás un website para tu negocio?</span></a>
   </div>
 </footer>
 
