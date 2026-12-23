@@ -170,10 +170,34 @@
   .svc button:hover{text-decoration:underline}
   @media(max-width:520px){.svc{grid-template-columns:96px 1fr}.svc img{width:96px}}
 
+  /* Real jobs */
+  .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .temp{position:relative;border-radius:14px;overflow:hidden;color:#fff;background:#111}
+  .temp img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
+  .temp .n{padding:16px 20px 18px}
+  .temp h3{font-size:22px;opacity:.8;font-weight:700}
+  .temp p{display:flex;align-items:center;gap:14px;font-family:"Barlow Condensed";font-weight:800;line-height:1;margin-top:6px;font-size:40px}
+  .temp p span{color:#ff6a5a}.temp p b{color:#7fd4ff;font-size:68px}
+  .temp i{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,#ff6a5a,#7fd4ff);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s ease .35s}
+  .temp.in i{transform:none}
+  .vids{display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;gap:16px;align-items:stretch}
+  .vid{display:flex;flex-direction:column}
+  .vid video{display:block;width:100%;height:auto;aspect-ratio:478/850;object-fit:cover;border-radius:14px;background:#111}
+  .vid figcaption{padding:12px 2px 0;color:var(--muted);font-size:15px}
+  .vid b{display:block;color:var(--text);font-family:"Barlow Condensed";text-transform:uppercase;font-size:22px;line-height:1.05;margin-bottom:3px}
+  .scan{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0 22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .scan img{width:calc(100% + 44px);max-width:none;margin:0 -22px 8px;aspect-ratio:16/10;object-fit:cover}
+  .scan h3{font-size:32px}.scan p{color:var(--muted)}.scan .btn{margin-top:auto}
+  @media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.scan{grid-column:1/-1}.vid:nth-child(3){grid-column:auto}}
+  @media(max-width:620px){.temps{grid-template-columns:1fr}.temp{display:grid;grid-template-columns:42% 1fr}.temp img{aspect-ratio:1;height:100%}.temp .n{align-self:center}.temp p{font-size:28px;gap:10px}.temp p b{font-size:50px}
+    .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px}.vid{flex:0 0 66%;scroll-snap-align:center}.scan{flex:0 0 84%;scroll-snap-align:center}}
+  @media(prefers-reduced-motion:reduce){.temp i{transform:none;transition:none}}
+
   /* Why */
   .why{background:var(--bg2)}
   .why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  @media(max-width:900px){.why .grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:900px){.why .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:420px){.why .grid{gap:12px}.why .grid .item{padding:16px 14px}.why .grid h3{font-size:22px}}
   .why .item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
   .why .item svg{width:30px;height:30px;color:var(--accent);margin-bottom:12px}
   .why h3{font-size:24px;margin-bottom:6px}
@@ -233,7 +257,8 @@
   .where iframe{display:block;width:100%;height:340px;border:0;flex:1;min-height:300px}
   .where .addr{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 22px;background:var(--dark);color:var(--dark-ink)}
   .where b{display:block;font-family:"Barlow Condensed";text-transform:uppercase;font-size:30px;line-height:1}
-  .where .addr span{opacity:.75;font-size:14px}
+  .where .addr span{opacity:.8;font-size:14px}
+  .where .addr img{width:92px;height:92px;object-fit:cover;object-position:35% 30%;border-radius:10px;flex:none}.where .addr>div:not(.go){flex:1 1 170px}.where .go{display:flex;gap:8px}.where .addr p{flex:1 0 100%;font-size:14px;opacity:.8}
 
   footer{padding:30px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -277,8 +302,8 @@
   "image": "https://servitecsalta.com/img/og.jpg",
   "telephone": "+54 9 387 517-6758",
   "address": {"@type": "PostalAddress", "streetAddress": "Ituzaingó 1245", "addressLocality": "Salta", "addressRegion": "Salta", "postalCode": "A4400", "addressCountry": "AR"},
-  "geo": {"@type": "GeoCoordinates", "latitude": -24.8055361, "longitude": -65.4147491},
-  "hasMap": "https://www.google.com/maps/place/Servitec+salta/@-24.8055361,-65.4147491,17z",
+  "geo": {"@type": "GeoCoordinates", "latitude": -24.8054807, "longitude": -65.4147177},
+  "hasMap": "https://maps.google.com/?cid=14580242897250379202",
   "areaServed": "Salta",
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Thursday","Friday"], "opens": "09:00", "closes": "20:00"},
@@ -317,6 +342,7 @@
     </a>
     <nav>
       <a class="link" href="#servicios">Servicios</a>
+      <a class="link" href="#trabajos">Trabajos</a>
       <a class="link" href="#como">Cómo trabajamos</a>
       <a class="link" href="#contacto">Contacto</a>
       <button class="round toggle" id="toggle" aria-label="Cambiar modo claro/oscuro">
@@ -342,7 +368,7 @@
       <a class="btn" href="#presupuesto">Pedir presupuesto</a>
       <a class="btn ghost" href="https://wa.me/5493875176758?text=Hola%20Servitec!%20Quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
-    <div class="stars"><b>5.0</b><div><span>★★★★★</span><small>10 reseñas en Google</small></div></div>
+    <div class="stars"><b>5.0</b><div><span>★★★★★</span><small>11 reseñas en Google</small></div></div>
   </div>
 </section>
 
@@ -368,11 +394,11 @@
     </div>
 
     <div class="area flip reveal" id="automotor">
-      <div class="cover"><img src="img/climate.jpg" alt="Panel de climatización de un auto" width="1000" height="668" loading="lazy" decoding="async"><div class="txt"><span class="num">02</span><h3>Refrigeración del automotor</h3><p>¿El aire del auto tira caliente o no enfría como antes? Lo revisamos y te decimos qué tiene.</p></div></div>
+      <div class="cover"><img src="img/real-manometros.jpg" alt="Manómetros conectados al aire acondicionado de un auto en Servitec" width="900" height="1161" loading="lazy" decoding="async"><div class="txt"><span class="num">02</span><h3>Refrigeración del automotor</h3><p>¿El aire del auto tira caliente o no enfría como antes? Lo revisamos y te decimos qué tiene.</p></div></div>
       <div class="svc-list">
-        <article class="svc"><img src="img/vent.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async"><div class="b"><h4>Carga de gas refrigerante</h4><p>Control de pérdidas y carga para que el aire vuelva a enfriar.</p><button data-pick="Carga de gas refrigerante (auto)">Pedir presupuesto →</button></div></article>
-        <article class="svc"><img src="img/laptop-car.jpg" alt="" width="1000" height="1500" loading="lazy" decoding="async"><div class="b"><h4>Diagnósticos computarizados</h4><p>Escaneo con equipo para encontrar la falla exacta antes de reparar.</p><button data-pick="Diagnóstico computarizado">Pedir presupuesto →</button></div></article>
-        <article class="svc"><img src="img/mec-hands.jpg" alt="" width="1000" height="750" loading="lazy" decoding="async"><div class="b"><h4>Reparaciones generales</h4><p>Compresores, mangueras, ventiladores y todo el sistema de aire.</p><button data-pick="Reparación general (auto)">Pedir presupuesto →</button></div></article>
+        <article class="svc"><img src="img/real-carga-gas.jpg" alt="" width="840" height="1100" loading="lazy" decoding="async"><div class="b"><h4>Carga de gas refrigerante</h4><p>Control de pérdidas y carga para que el aire vuelva a enfriar.</p><button data-pick="Carga de gas refrigerante (auto)">Pedir presupuesto →</button></div></article>
+        <article class="svc"><img src="img/real-escaner-2.jpg" alt="" width="1000" height="1333" loading="lazy" decoding="async"><div class="b"><h4>Diagnósticos computarizados</h4><p>Escaneo con equipo para encontrar la falla exacta antes de reparar.</p><button data-pick="Diagnóstico computarizado">Pedir presupuesto →</button></div></article>
+        <article class="svc"><img src="img/real-caneria.jpg" alt="" width="899" height="1039" loading="lazy" decoding="async"><div class="b"><h4>Reparaciones generales</h4><p>Compresores, mangueras, ventiladores y todo el sistema de aire.</p><button data-pick="Reparación general (auto)">Pedir presupuesto →</button></div></article>
       </div>
     </div>
 
@@ -382,6 +408,23 @@
         <article class="svc"><img src="img/ac-white.jpg" alt="" width="1000" height="705" loading="lazy" decoding="async"><div class="b"><h4>Instalación de aire acondicionado</h4><p>Instalación de equipos split: soportes, cañerías, vacío y prueba de funcionamiento.</p><button data-pick="Instalación de aire acondicionado">Pedir presupuesto →</button></div></article>
         <article class="svc"><img src="img/ac-units.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async"><div class="b"><h4>Mantenimiento y carga</h4><p>Limpieza y carga de gas para que el equipo rinda y gaste menos.</p><button data-pick="Mantenimiento de aire acondicionado">Pedir presupuesto →</button></div></article>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos">
+  <div class="wrap">
+    <div class="head reveal"><span class="label">Trabajos reales</span><h2>El aire sale helado. Lo medimos.</h2><p>Autos que pasaron por el taller. El primer número es la temperatura en la cabina y el segundo, la del aire en la salida.</p></div>
+    <div class="temps">
+      <article class="temp reveal"><img src="img/real-chevrolet.jpg" alt="Termómetro en un Chevrolet: 32,9 grados en la cabina y 3,8 en la salida de aire" width="900" height="1296" loading="lazy" decoding="async"><div class="n"><h3>Chevrolet</h3><p><span>32,9°</span><i aria-hidden="true"></i><b>3,8°</b></p></div></article>
+      <article class="temp reveal"><img src="img/real-fiat.jpg" alt="Termómetro en un Fiat: 28,1 grados en la cabina y 4,1 en la salida de aire" width="900" height="1296" loading="lazy" decoding="async"><div class="n"><h3>Fiat</h3><p><span>28,1°</span><i aria-hidden="true"></i><b>4,1°</b></p></div></article>
+      <article class="temp reveal"><img src="img/real-tablero.jpg" alt="Termómetro en un auto: 31,5 grados en la cabina y 4,9 en la salida de aire" width="900" height="1296" loading="lazy" decoding="async"><div class="n"><h3>Otro auto del taller</h3><p><span>31,5°</span><i aria-hidden="true"></i><b>4,9°</b></p></div></article>
+    </div>
+    <div class="vids">
+      <figure class="vid reveal"><video src="img/video-renault.mp4" poster="img/video-renault.jpg" width="478" height="850" preload="none" muted playsinline loop controls></video><figcaption><b>Renault, en la puerta del taller</b>33,7° en la cabina, 6,2° en la salida de aire.</figcaption></figure>
+      <figure class="vid reveal"><video src="img/video-techo.mp4" poster="img/video-techo.jpg" width="478" height="850" preload="none" muted playsinline loop controls></video><figcaption><b>Equipo de techo</b>Limpieza a presión, arriba del vehículo.</figcaption></figure>
+      <figure class="vid reveal"><video src="img/video-gol.mp4" poster="img/video-gol.jpg" width="478" height="850" preload="none" muted playsinline loop controls></video><figcaption><b>Volkswagen</b>El termómetro bajando hasta 11,4°.</figcaption></figure>
+      <div class="scan reveal"><img src="img/real-escaner.jpg" alt="Escáner Launch mostrando códigos de falla de un auto" width="1200" height="677" loading="lazy" decoding="async"><h3>Primero escaneamos, después reparamos</h3><p>Leemos los códigos de falla con escáner para no cambiar piezas de más.</p><button class="btn" type="button" data-pick="Diagnóstico computarizado">Pedir diagnóstico</button></div>
     </div>
   </div>
 </section>
@@ -419,7 +462,7 @@
       <div class="rev reveal"><span class="s">★★★★★</span><q>Excelente servicio</q><small>Mariana C. · Google</small></div>
       <div class="rev reveal"><span class="s">★★★★★</span><q>Rapidez y excelente atención, asesoramiento</q><small>Cristian E. · Google</small></div>
       <div class="rev reveal"><span class="s">★★★★★</span><q>Excelente 👌</q><small>Luz U. · Google</small></div>
-      <a class="rev reveal more" href="https://www.google.com/maps/place/Servitec+salta/@-24.8055361,-65.4147491,17z/data=!4m8!3m7!1s0x941bc30009192b8f:0xca576daa658565c2!8m2!3d-24.8055361!4d-65.4147491!9m1!1b1" target="_blank" rel="noopener"><span class="s">5.0 · 10 reseñas</span><q>Ver todas en Google →</q><small>Todas de 5 estrellas</small></a>
+      <a class="rev reveal more" href="https://maps.google.com/?cid=14580242897250379202" target="_blank" rel="noopener"><span class="s">5.0 · 11 reseñas</span><q>Ver todas en Google →</q><small>Todas de 5 estrellas</small></a>
     </div>
   </div>
 </section>
@@ -484,10 +527,12 @@
       </ul>
     </div>
     <div class="where reveal">
-      <iframe title="Mapa: Servitec Salta, Ituzaingó 1245, Salta" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sServitec+Salta,+Ituzaing%C3%B3+1245,+Salta!6i16!3m1!1ses!5m1!1ses" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe title="Mapa: Servitec Salta, Ituzaingó 1245, Salta" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1800!2d-65.4147491!3d-24.8055361!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941bc30009192b8f%3A0xca576daa658565c2!2sServitec%20salta!5e0!3m2!1ses!2sar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <div class="addr">
-        <div><b>📍 Ituzaingó 1245</b><span>Salta capital</span></div>
-        <a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Servitec%20Salta%2C%20Ituzaing%C3%B3%201245%2C%20Salta" target="_blank" rel="noopener">Cómo llegar →</a>
+        <img src="img/cartel.jpg" alt="Cartel de Servitec Salta en el frente del taller" width="474" height="440" loading="lazy" decoding="async">
+        <div><b>Ituzaingó 1245</b><span>Entre Joaquín Castellanos y Virgilio Tedín. Buscá el cartel negro.</span></div>
+        <div class="go"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=-24.8054807%2C-65.4147177" target="_blank" rel="noopener">Cómo llegar</a><a class="btn sm ghost" href="https://waze.com/ul?ll=-24.8054807%2C-65.4147177&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+        <p>¿Escribiste la dirección en Google Maps y te manda a Leguizamón? Es otra calle. Usá este botón o buscá «Servitec Salta».</p>
       </div>
     </div>
   </div>
@@ -580,6 +625,8 @@
     word.parentNode.replaceChild(b, word); word=b;
   }, 2600);
 })();
+/* Only one job video plays at a time */
+document.querySelectorAll('.vid video').forEach((v, _, all) => v.addEventListener('play', () => all.forEach(o => { if (o !== v) o.pause(); })));
 </script>
 </body>
 </html>
