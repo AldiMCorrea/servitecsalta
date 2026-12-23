@@ -355,3 +355,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:820px){.lead{grid-template-columns:1fr;gap:30px;padding:24px 0 60px}.work article{grid-template-columns:1fr;gap:18px}.work article:nth-child(even) img{order:0}}
 .seen .intro{display:none}
 @media(max-width:620px){.temp i{display:none}.temp p{justify-content:space-between}}
+
+/* Auralix credit */
+footer .wrap{align-items:center}
+.dev{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--text)}
+.dev span{color:var(--muted)}
+.dev svg{flex:none;transition:transform .25s}.dev:hover svg{transform:translateX(3px)}
+.dev .x{stroke:#0c9fb3}
+:root[data-theme="dark"] .dev .x{stroke:#35d6e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dev .x{stroke:#35d6e8}}
+@media(max-width:1340px){footer .wrap{padding-right:96px}}
